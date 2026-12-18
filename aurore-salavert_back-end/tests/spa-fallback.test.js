@@ -24,6 +24,11 @@ test('serves Angular routes and assets without swallowing Strapi API errors', as
   });
   app.use(spaFallback({ siteDirectory }));
   app.use((ctx) => {
+    if (ctx.path === '/') {
+      ctx.redirect('/admin');
+      return;
+    }
+
     ctx.status = 404;
   });
 

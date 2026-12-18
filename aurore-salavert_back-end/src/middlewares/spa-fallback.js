@@ -15,19 +15,22 @@ module.exports = (config = {}) => {
   const serveSite = serveStatic(siteDirectory, { index: false });
 
   return async (ctx, next) => {
-    await serveSite(ctx, next);
+    await serveSite(ctx, async () => {});
+
+    if (ctx.status !== 404) return;
 
     if (
       !['GET', 'HEAD'].includes(ctx.method) ||
-      ctx.status !== 404 ||
       isStrapiPath(ctx.path) ||
       !ctx.accepts('html')
     ) {
+      await next();
       return;
     }
 
     const indexFile = path.join(siteDirectory, 'index.html');
     if (!fs.existsSync(indexFile)) {
+      await next();
       return;
     }
 
