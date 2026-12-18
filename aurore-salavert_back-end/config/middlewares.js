@@ -14,6 +14,7 @@ module.exports = [
       contentSecurityPolicy: {
         useDefaults: true,
         directives: {
+          'script-src': ["'self'", 'https://www.googletagmanager.com'],
           'connect-src': ["'self'", 'https:'],
           'img-src': [
             "'self'",
