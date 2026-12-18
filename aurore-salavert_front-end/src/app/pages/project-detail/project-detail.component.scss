@@ -1,0 +1,624 @@
+@import 'styles/fonts';
+@import 'styles/base/texts';
+@import 'styles/colors';
+
+.project {
+  &__nav-tooltip {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    width: max-content;
+    max-width: min(24rem, 60vw);
+    padding: .5rem 1.5rem;
+    border-radius: .5rem;
+    background: $primary;
+    color: $on-primary;
+    font-family: $base-font-family;
+    font-size: 1.2rem;
+    font-weight: $medium;
+    line-height: 1;
+    text-shadow: 0px 1px 1px $secondary;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    text-align: center;
+    overflow-wrap: anywhere;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .2s ease-in-out;
+  }
+
+  .btn-nav:last-of-type .project__nav-tooltip {
+    left: auto;
+    right: 0;
+  }
+
+  .btn-nav:not(:disabled):not(.tooltip-dismissed) {
+    &:hover, &:focus-visible {
+      .project__nav-tooltip {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+  }
+
+  .btn-nav:focus-visible {
+    outline: 2px solid $secondary;
+    outline-offset: 3px;
+  }
+
+  &__controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+  }
+
+  &__back-home {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: .8rem 1.4rem;
+    border: 1px solid $secondary;
+    border-radius: 1rem;
+    color: $secondary;
+    font-family: $base-font-family;
+    font-size: 1.2rem;
+    font-weight: $bold;
+    line-height: 1.5;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+
+    .material-symbols-outlined {
+      font-size: 1.8rem;
+    }
+
+    &:hover {
+      background: $secondary;
+      color: $on-secondary;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $secondary;
+      outline-offset: 4px;
+    }
+  }
+
+  display: flex;
+  flex-direction: row;
+  height: calc(100vh - 8rem);
+  overflow: hidden;
+
+  &__content,
+  &__gallery {
+    width: calc(50vw - 4rem);
+    height: calc(100vh - 8rem);
+    display: flex;
+    flex: 1;
+  }
+
+  &__content {
+    flex-direction: column;
+    justify-content: space-between;
+    padding: calc(10.5rem + 6rem) 0 8rem 0;
+    left: 4rem;
+    position: fixed;
+    background: $base;
+
+    h1 {
+      font-family: $base-font-family;
+      font-weight: $bold;
+      font-size: 4.5rem;
+      line-height: 1;
+      text-transform: none;
+      text-align: center;
+
+      span {
+        color: $primary;
+      }
+
+      &::after {
+        display: none;
+      }
+    }
+
+    &__description {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      align-items: stretch;
+      padding: 0 10rem;
+      text-align: center;
+
+      p {
+        text-align: center;
+        font-size: 1.2rem;
+      }
+
+      &::before,
+      &::after {
+        content: "";
+        display: block;
+        flex-shrink: 0;
+        height: .2rem;
+        width: 6rem;
+        background: $on-base;
+        margin: 0 auto;
+      }
+      &::before {
+        margin-bottom: 4rem;
+      }
+      &::after {
+        margin-top: 4rem;
+      }
+    }
+
+    &__categories {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+
+      h4 {
+        text-align: center;
+        height: 1.5rem;
+        padding: 0;
+
+        span {
+          color: $primary;
+        }
+      }
+
+      .category {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+
+        &__tag {
+          padding: .5rem 1.5rem;
+          border-radius: .5rem;
+          background-color: $primary;
+          font-family: $base-font-family;
+          font-weight: $bold;
+          line-height: 1;
+          font-size: 1.2rem;
+          letter-spacing: .02em;
+          color: $on-primary;
+          text-shadow: 0px 1px 1px $secondary;
+          text-transform: uppercase;
+        }
+      }
+    }
+  }
+
+  &__gallery {
+    flex-direction: column;
+    right: 4rem;
+    position: absolute;
+    overflow-y: scroll;
+    overflow-x: hidden;
+
+
+
+    .gallery-media {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .gallery-video {
+      max-height: calc(100vh - 8rem);
+      aspect-ratio: 16 / 9;
+      background: #000;
+      cursor: pointer;
+      object-fit: contain;
+    }
+
+    .gallery-video-wrapper {
+      position: relative;
+      overflow: hidden;
+      background: #000;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
+
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+      }
+
+      &:hover,
+      &:focus-within {
+        .gallery-video-controls-left .video-control-button {
+          opacity: 1;
+          transform: translateY(0);
+
+          &:first-child {
+            transition-delay: 0s;
+          }
+
+          &:nth-child(2) {
+            transition-delay: .12s;
+          }
+        }
+      }
+
+      &.is-playing:not(:hover):not(:focus-within) {
+        .gallery-video-controls-left .video-control-button {
+          pointer-events: none;
+          opacity: 0;
+          transform: translateY(1rem);
+        }
+      }
+    }
+
+    .gallery-video-controls {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3.5rem 1rem 1rem;
+      background: transparent;
+      opacity: 1;
+    }
+
+    .gallery-video-controls-left {
+      display: flex;
+      gap: .5rem;
+      align-items: center;
+    }
+
+    .gallery-video-controls-left .video-control-button {
+      transition: background .4s ease-in-out, opacity .2s ease, transform .2s ease;
+      transition-delay: 0s;
+    }
+
+    .video-control-button {
+      position: relative;
+      display: flex;
+      width: 4rem;
+      height: 4rem;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: 0;
+      border-radius: 100%;
+      background: transparent;
+      color: $on-secondary;
+      font-size: 1rem;
+      filter: drop-shadow(0px 1px 1px rgba($secondary, 50%));
+      cursor: pointer;
+      transition: background .4s ease-in-out;
+
+      &:hover {
+        background: rgba($primary, 15%);
+      }
+
+      &:focus-visible {
+        outline: 2px solid $on-secondary;
+        outline-offset: 2px;
+      }
+    }
+
+    .gallery-image {
+      width: 100%;
+      height: auto;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateX(4rem);
+      transition: all 0.3s ease, opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+
+      &.fade-in {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      &.expanded {
+        width: auto;
+        height: 100vh;
+        position: fixed;
+        top: 4rem;
+        left: 4rem;
+        right: 4rem;
+        bottom: 4rem;
+        margin: 0 auto;
+        z-index: 5;
+        background-color: rgba($secondary, .5);
+      }
+    }
+  }
+  
+  &__navigation {
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8rem;
+
+    .btn-nav {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 100%;
+      background: transparent;
+      width: 4rem;
+      height: 4rem;
+      transition: background .4s ease-in-out;
+
+      i {
+        color: $on-base;
+        font-style: normal;
+        transition: color .2s ease-in-out;
+
+        &:hover {
+          color: $secondary;
+          transition: color .2s ease-in-out;
+        }
+      }
+
+      &:hover {
+        background: rgba($primary, 15%);
+      }
+
+      &:disabled {
+        cursor: default;
+        &:hover {
+          background: rgba($primary, 0);
+        }
+        i { color: transparent; }
+      }
+    }
+  }
+}
+
+.gallery-item {
+  position: relative;
+  
+  &__expand-button,
+  &__close-expand-button {
+    position: absolute;
+    font-size: 1rem;
+    background: transparent;
+    border-radius: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 4rem;
+    height: 4rem;
+    z-index: 2;
+    transition: background .4s ease-in-out;
+    color: $on-secondary;
+    filter: drop-shadow(0px 1px 1px rgba($secondary, 50%));
+    cursor: pointer;
+  
+    &:hover {
+      background: rgba($primary, 15%);
+      transition: background .4s ease-in-out;
+    }
+  }
+  &__expand-button {
+    bottom: 1rem;
+    right: 1rem;
+  }
+  &__close-expand-button {
+    bottom: 4rem;
+    right: 4rem;
+    opacity: 0;
+    transition: opacity .2s ease-in-out, background .4s ease-in-out;
+  }
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 4rem;
+  bottom: 4rem;
+  left: 4rem;
+  right: 4rem;
+  background-color: rgba($secondary, 0);
+  z-index: 5;
+  backdrop-filter: blur(0);
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  transition: background-color .4s ease-in-out, backdrop-filter .4s ease-in-out;
+
+  .expanded-image {
+    position: relative;
+    height: 100%;
+
+    &:not(.is-visible) {
+      transform: scale(0);
+      opacity: 0;
+      transition: opacity .2s ease-in-out, transform .2s ease-in-out;
+    }
+  }
+
+  &.is-expanded {
+    background-color: rgba($base-rev, .75);
+    backdrop-filter: blur(4px);
+    pointer-events: inherit;
+    transition: background-color .4s ease-in-out, backdrop-filter .4s ease-in-out;
+    
+    .expanded-image {
+      &.is-visible {
+        transform: scale(100%);
+        opacity: 1;
+        transition: opacity .4s ease-in-out .1s, transform .4s ease-in-out .1s;
+
+        &.zoomed {
+          transform: scale(1.5); 
+          transition: transform .4s ease-in-out;
+        }
+      }
+    }
+
+    .gallery-item {
+      &__close-expand-button {
+        opacity: 1;
+        transition: opacity .4s ease-in-out .1s, background .4s ease-in-out;
+      }
+    }
+  }
+}
+
+// Keep long descriptions in the column without compressing the controls or separators.
+@media only screen and (min-width: 936px) {
+  .project__content {
+    box-sizing: border-box;
+    gap: 4rem;
+    overflow-y: auto;
+
+    > * {
+      flex-shrink: 0;
+    }
+  }
+}
+
+// MOBILE
+@media only screen and (max-width: 935px) {
+  .project {
+    flex-direction: column;
+    overflow: auto;
+    height: calc(100vh - 4rem);
+    height: calc(100dvh - 4rem);
+
+    &__content,
+    &__gallery {
+      position: unset;
+      height: auto;
+      width: calc(100vw - 4rem);
+    }
+
+    &__content {
+      &__description p { font-size: 1.1rem; }
+      &__categories .category { font-size: 1rem; }
+
+      order: 1;
+      gap: 2rem;
+      padding: 10rem 0 4rem;
+
+      h1 {
+        padding: 0;
+        order: 0;
+        grid-column: 1 / -1;
+        font-size: 2.4rem;
+      }
+
+      &__description {
+        padding: 0 2rem;
+
+        &::before {
+          margin-bottom: 2rem;
+        }
+        &::after {
+          margin-top: 2rem;
+        }
+      }
+
+      &__categories {
+        .category {
+          padding: 0 2rem;
+          flex-wrap: wrap;
+        }
+      }
+    }
+
+    &__gallery {
+      order: 2;
+      height: auto;
+      overflow: visible;
+
+      .gallery-image {
+        width: 100%;
+        height: auto;
+        cursor: pointer;
+        transform: translateY(4rem);
+        transition: all 0.3s ease, opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+  
+        &.fade-in {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    }
+
+    &__controls {
+      display: grid;
+      grid-template-columns: 4rem minmax(0, 1fr) 4rem;
+      grid-template-rows: auto auto;
+      align-items: center;
+      gap: 2rem .5rem;
+      padding: 0 2rem;
+      box-sizing: border-box;
+    }
+
+    &__back-home {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: center;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    &__navigation {
+      display: contents;
+
+      h1 {
+        grid-row: 2;
+      }
+
+      .btn-nav {
+        grid-row: 1;
+
+        &:first-of-type {
+          grid-column: 1;
+        }
+
+        &:last-of-type {
+          grid-column: 3;
+          justify-self: end;
+        }
+      }
+    }
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    top: 2rem;
+    bottom: 2rem;
+    left: 2rem;
+    right: 2rem;
+  }
+
+}
+
+// TABLETS
+@media only screen and (min-width: 936px) and (max-width: 1200px) {
+  .project {
+    &__content {
+      padding: 14.5rem 0 4rem 0;
+
+      h1 {
+        font-size: 3rem;
+      }
+
+      &__description {
+        padding: 0 8rem;
+        gap: 1rem;
+
+        &::before {
+          margin-bottom: 1rem;
+        }
+        &::after {
+          margin-top: 1rem;
+        }
+      }
+    }
+  }
+}

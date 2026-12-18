@@ -1,0 +1,135 @@
+@import 'styles/fonts';
+@import 'styles/colors';
+
+
+footer {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  height: 4rem;
+  padding: 0 4rem;
+  background: $base-light;
+  z-index: 5;
+
+  .social-networks {
+    line-height: 1;
+    display: flex;
+    
+    a {
+      color: $tertiary;
+
+      &:hover {
+        color: $secondary;
+      }
+
+      i {
+        font-size: 2.6rem;
+      }
+    }
+  }
+  .copyright {
+    display: flex;
+    color: $tertiary;
+    font-size: 1.2rem;
+    line-height: 1;
+    font-weight: $light;
+    letter-spacing: .02em;
+    gap: .3rem;
+
+    &__author { white-space: nowrap; }
+  }
+}
+
+.copyright__cookies,
+.cookies-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.privacy-policy-mobile { display: none; }
+
+// MOBILE
+@media only screen and (max-width: 935px) {
+  footer {
+    bottom: var(--privacy-reveal, 0px);
+    height: 2rem;
+    padding: 0 2rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 1rem;
+
+    .social-networks {
+      flex: 0 0 auto;
+      align-items: center;
+      gap: .4rem;
+
+      a { display: flex; align-items: center; }
+      a i { font-size: 1.6rem; }
+    }
+
+    .copyright {
+      align-items: center;
+      white-space: nowrap;
+      font-size: .9rem;
+      line-height: 1;
+
+      &__label, &__separator, &__privacy, &__cookies { display: none; }
+      &__author { font-size: inherit; }
+    }
+  }
+  :host {
+    --privacy-bar-height: 2rem;
+    display: block;
+    height: var(--privacy-bar-height);
+  }
+
+  footer,
+  .privacy-policy-mobile {
+    transition: bottom .22s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .privacy-policy-mobile {
+    position: fixed;
+    bottom: calc(var(--privacy-reveal, 0px) - var(--privacy-bar-height));
+    left: 0;
+    right: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    height: var(--privacy-bar-height);
+    box-sizing: border-box;
+    padding: 0 2rem;
+    background: $base-light;
+    font-size: .9rem;
+    line-height: 1;
+    text-align: center;
+    gap: 1.5rem;
+
+    a { padding: 0; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  footer,
+  .privacy-policy-mobile {
+    transition: none;
+  }
+}
+
+// TABLETS
+@media only screen and (min-width: 936px) and (max-width: 1200px) {
+
+}

@@ -1,0 +1,11 @@
+<slider [autoSlide]="true" [arrows]="true" [dots]="true" id="home"></slider>
+
+<project-list id="creative-showcase"></project-list>
+
+<ng-container *ngFor="let item of menuItems">
+    <ng-container [ngSwitch]="item.slug">
+      <skills *ngSwitchCase="'what-i-can-do'" [id]="item.slug"></skills>
+      <custom-services *ngSwitchCase="'customized-services'" [id]="item.slug"></custom-services>
+      <contact *ngSwitchCase="'lets-work-together'" [id]="item.slug"></contact>
+    </ng-container>
+  </ng-container>

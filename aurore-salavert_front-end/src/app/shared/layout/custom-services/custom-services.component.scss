@@ -1,0 +1,177 @@
+@import 'styles/colors';
+@import 'styles/fonts';
+
+.custom-services {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    position: relative;
+    background: $base-rev;
+
+    &__gallery {
+        position: relative;
+        display: flex;
+        flex: 1;
+        max-width: 50%;
+        height: 75vh;
+        overflow: hidden;
+
+        &-content {
+            display: flex;
+            flex: 1;
+            width: 100%;
+
+            .gallery {
+                &_content-img {
+                    display: block;
+                    object-fit: cover;
+                    opacity: 0;
+                    min-width: 100%;
+                    height: 100%;
+                    order: 2;
+                    z-index: 1;
+                    transition: opacity 1s ease-out;
+
+                    &.is-active {
+                        opacity: 1;
+                        flex: 1;
+                        order: 1;
+                        transition: opacity .6s ease-in;
+                    }
+                }
+
+                &_controls {
+                    &-dots {
+                        position: absolute;
+                        z-index: 2;
+                        bottom: 4rem;
+                        left: 50%;
+                        transform: translateX(-50%);
+                        filter: drop-shadow(0px 1px 1px rgba($secondary, 50%));
+
+                        .controls_dot {
+                            display: inline-flex;
+                            align-items: center;
+                            justify-content: center;
+                            margin:0 .5rem;
+                            width: 1.2rem;
+                            height: 1.2rem;
+                            border-radius: 50%;
+                            border: 2px solid $on-base-rev;
+                            cursor: pointer;
+
+                            &:before {
+                                content: "";
+                                width: .4rem;
+                                height: .4rem;
+                                border-radius: 50%;
+                                background: transparent;
+                                transition: background .25s ease-in-out;
+                            }
+
+                            &:hover,
+                            &.dot-active {
+                                &:before {
+                                background: $on-base-rev;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    &__wrap {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: $on-base-rev;
+        text-align: center;
+        gap: 4rem;
+    }
+
+    &__title,
+    &__text {
+        margin: 0 4rem;
+    }
+
+    &__title {
+        font-size: 1.5rem;
+        text-align: center;
+
+        &::after {
+            display: none;
+        }
+    }
+
+    &__text {
+        font-size: 2rem;
+        text-align: center;
+
+        &::after {
+            display: block;
+            content: "";
+            width: .1rem;
+            height: 8rem;
+            margin: 4rem auto 0;
+            background: $on-base-rev;
+        }
+    }
+}
+
+// MOBILE
+@media only screen and (max-width: 935px) {
+    // PORTRAIT
+    @media only screen and (orientation: portrait) {
+        .custom-services {
+            flex-direction: column;
+
+            &__gallery,
+            &__wrap {
+                max-width: calc(100vw - 4rem);
+                width: calc(100vw - 4rem);
+            }
+
+            &__wrap {
+                margin: 4rem 0;
+            }
+        }
+    }
+
+    // LANDSCAPE 
+    @media only screen and (orientation: landscape) {
+        .custom-services {
+            &__gallery {
+                height: calc(100vh - 4rem);
+            }
+        }
+    }
+
+    .custom-services {
+        &__title { font-size: 1.2rem; }
+
+        &__text {
+            font-size: 1.4rem;
+
+            &::after {
+                height: 6rem;
+                margin: 2rem auto 0;
+            }
+        }
+    }
+}
+
+// TABLETS
+@media only screen and (min-width: 936px) and (max-width: 1200px) {
+    .custom-services {
+        &__gallery {
+            height: 100%;
+        }
+        &__wrap {
+            margin: 4rem 0;
+        }
+    }
+}
