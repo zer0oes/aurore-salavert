@@ -1,0 +1,17 @@
+{
+  "name": "aurore-salavert-portfolio",
+  "private": true,
+  "workspaces": [
+    "aurore-salavert_back-end",
+    "aurore-salavert_front-end"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=aurore-salavert-front-end && node scripts/copy-frontend.js && npm run build --workspace=backend",
+    "heroku-postbuild": "npm run build",
+    "start": "npm run start --workspace=backend"
+  },
+  "engines": {
+    "node": "22.x",
+    "npm": ">=10.0.0"
+  }
+}
