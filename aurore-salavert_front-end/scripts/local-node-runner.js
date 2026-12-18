@@ -60,12 +60,7 @@ if (!compatibleRuntime) {
   process.exit(1);
 }
 
-const angularCli = path.join(appDir, 'node_modules', '@angular', 'cli', 'bin', 'ng.js');
-
-if (!fs.existsSync(angularCli)) {
-  console.error('[FRONT-END] Angular CLI est absent. Exécutez npm ci dans le dossier front-end.');
-  process.exit(1);
-}
+const angularCli = require.resolve('@angular/cli/bin/ng.js', { paths: [appDir] });
 
 console.log(
   `[FRONT-END] Runtime compatible : ${compatibleRuntime.binary} (v${compatibleRuntime.version})`

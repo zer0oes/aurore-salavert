@@ -6,8 +6,7 @@
     "start": "node server.js",
     "start:local": "node scripts/local-node-runner.js",
     "prebuild": "node scripts/check-node-version.js",
-    "build": "ng build --configuration production && node generate-sitemap.js && npm run postbuild",
-    "postbuild": "cp robots.txt dist/aurore-salavert_front-end/",
+    "build": "ng build --configuration production && node generate-sitemap.js",
     "prewatch": "node scripts/check-node-version.js",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"

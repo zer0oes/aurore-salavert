@@ -4,12 +4,10 @@ API et interface d'administration [Strapi](https://docs.strapi.io/), en version 
 
 ## Prérequis
 
-- Node.js 24.x (version cible du projet, voir `engines` dans `package.json`)
+- Node.js 22.x (version commune au front-end et au back-end)
 - npm 10 ou plus récent
 
-> Sous Windows, `better-sqlite3` n'a pas encore de binaire précompilé pour Node 24 : le compiler depuis les sources nécessite Visual Studio Build Tools ("Desktop development with C++"). À défaut, une version Node 20 ou 22 (LTS) fonctionne aussi bien pour le développement local — voir `scripts/local-node-runner.js` ci-dessous.
-
-Depuis ce dossier, installer les dépendances avec :
+Depuis la racine du monorepo, installer les dépendances des deux applications :
 
 ```bash
 npm ci
@@ -25,7 +23,7 @@ L'API et l'administration Strapi sont alors disponibles sur <http://127.0.0.1:13
 
 Cette commande est celle à privilégier pour un lancement local : elle utilise toujours la base SQLite `.tmp/data-local.db` et stocke les médias dans `public/uploads`. Elle ne recharge pas automatiquement l'application après une modification.
 
-Le script choisit automatiquement un runtime Node compatible, sans manipulation manuelle : il liste les versions installées via [nvm-windows](https://github.com/coreybutler/nvm-windows) (dossier `%NVM_HOME%`) ainsi que le binaire Node actif, et retient la plus récente qui satisfait à la fois Strapi (Node 20+) et le binaire natif `better-sqlite3` déjà compilé — inutile de faire `nvm use` avant de lancer la commande. `LOCAL_NODE_BINARY`, si défini, force le binaire à utiliser en priorité. Si aucune version ≥ 20 compatible n'est trouvée, un avertissement est affiché et il faut alors installer une version récente avec `nvm install 22` (ou `24`, en compilant `better-sqlite3` depuis les sources avec Visual Studio Build Tools).
+Le script choisit automatiquement un runtime Node 22 compatible avec SQLite. `LOCAL_NODE_BINARY`, si défini, force le binaire à utiliser en priorité.
 
 ## Développer avec le rechargement automatique
 

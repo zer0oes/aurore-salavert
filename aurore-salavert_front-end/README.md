@@ -7,7 +7,7 @@ Application Angular 16 du site Aurore Salavert.
 - Node.js 22.x (version recommandée : 22.23.2) et npm
 - le back-end local démarré sur <http://127.0.0.1:1338>
 
-Installer une fois la version déclarée dans `.nvmrc`, puis installer les dépendances :
+Depuis la racine du monorepo, installer une fois les dépendances des deux applications :
 
 ```bash
 nvm install 22.23.2
@@ -35,7 +35,7 @@ Le serveur de développement est disponible sur <http://127.0.0.1:4200>. Il util
 
 Pour travailler sur le back-end et le front-end en même temps, utiliser deux terminaux depuis la racine du dépôt :
 
-Le back-end requiert Node.js 24.x tandis que ce front-end requiert Node.js 22.x. Les deux commandes `start:local` sélectionnent elles-mêmes un runtime compatible lorsqu'il est installé.
+Les deux applications partagent le runtime Node.js 22.x et leurs dépendances sont installées par le workspace racine.
 
 ```bash
 # Terminal 1
@@ -57,7 +57,7 @@ npm run start:local
 npm run build
 ```
 
-Cette commande crée le build optimisé dans `dist/aurore-salavert_front-end`, génère le sitemap et copie `robots.txt`. Le build utilise l'API de production configurée dans `src/environments/environment.prod.ts`.
+Cette commande crée le build optimisé dans `dist/aurore-salavert_front-end`, génère le sitemap et inclut `robots.txt`. Depuis la racine, `npm run build` ajoute ensuite ces fichiers aux ressources publiques de Strapi et construit également l'administration.
 
 ### Build de développement en continu
 
@@ -67,12 +67,10 @@ npm run watch
 
 Cette commande reconstruit l'application avec la configuration locale à chaque modification, sans démarrer de serveur web.
 
-## À propos de `npm start`
+## Déploiement
 
-```bash
-npm start
-```
-
-Cette commande sert le build déjà présent dans `dist/` avec Express et force une redirection HTTPS. Elle est prévue pour l'hébergement, pas pour le développement local. Utiliser `npm run start:local` sur un poste de développement.
+En production, Strapi sert le site Angular et l'API depuis la même application
+Heroku. Les domaines `www.aurore-salavert.fr` et `strapi.aurore-salavert.fr`
+peuvent rester attachés à cette application.
 
 Pour une vue d'ensemble des environnements, consulter [ENVIRONMENTS.md](../ENVIRONMENTS.md).
