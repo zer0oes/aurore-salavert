@@ -1,0 +1,24 @@
+{
+  "kind": "singleType",
+  "collectionName": "slider_items",
+  "info": {
+    "singularName": "slider-item",
+    "pluralName": "slider-items",
+    "displayName": "Slider item"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Title": {
+      "type": "string",
+      "default": "Slider d’accueil"
+    },
+    "Slides": {
+      "type": "component",
+      "component": "slider.slide",
+      "repeatable": true
+    }
+  }
+}
