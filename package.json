@@ -6,9 +6,9 @@
     "aurore-salavert_front-end"
   ],
   "dependencies": {
-    "@strapi/content-manager": "5.59.0",
-    "@strapi/data-transfer": "5.59.0",
-    "@strapi/logger": "5.59.0"
+    "@strapi/content-manager": "5.67.0",
+    "@strapi/data-transfer": "5.67.0",
+    "@strapi/logger": "5.67.0"
   },
   "scripts": {
     "build": "npm run build --workspace=aurore-salavert-front-end && node scripts/copy-frontend.js && npm run build --workspace=backend",
