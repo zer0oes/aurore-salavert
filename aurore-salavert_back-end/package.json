@@ -32,6 +32,7 @@
     "undici": "^6.20.0"
   },
   "optionalDependencies": {
+    "@rollup/rollup-linux-x64-gnu": "4.71.1",
     "@swc/core-linux-x64-gnu": "1.16.31"
   },
   "author": {
