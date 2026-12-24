@@ -1,10 +1,5 @@
 <slider [autoSlide]="true" [arrows]="true" [dots]="true" id="home"></slider>
 
-<section class="home-intro" aria-labelledby="portfolio-heading">
-  <h1 id="portfolio-heading">{{ english ? 'Aurore Salavert | Graphic & UX/UI Designer' : 'Aurore Salavert | Graphiste & UX/UI Designer' }}</h1>
-  <p>{{ english ? 'I love creating visual identities with character and interfaces where every detail has a purpose. For over 10 years, I’ve brought graphic and digital projects to life, from concept to design, with front-end development as a complementary skill.' : 'J’aime créer des identités visuelles qui ont du caractère et des interfaces où chaque détail a du sens. Depuis plus de 10 ans, je donne vie à des projets graphiques et digitaux, de l’idée à la création, avec une expertise complémentaire en développement front-end.' }}</p>
-</section>
-
 <project-list id="creative-showcase"></project-list>
 
 <ng-container *ngFor="let item of menuItems">
