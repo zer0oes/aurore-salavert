@@ -52,8 +52,8 @@ Relire le plan et vérifier visuellement les médias cibles. Le rapprochement no
 Alternative retenue pour la livraison Heroku : `scripts/migrate-slider-in-app.js` résout les mêmes références via les services internes Strapi, dans un dyno ponctuel du backend. Aucun jeton API supplémentaire n'est créé. La sauvegarde PostgreSQL doit être terminée avant le déploiement du schéma.
 
 ```powershell
-heroku run --no-tty -a auroresalavert-backend "node scripts/migrate-slider-in-app.js"
-heroku run --no-tty -a auroresalavert-backend "node scripts/migrate-slider-in-app.js --apply --confirm-target=auroresalavert-backend"
+heroku run --no-tty -a aurore-salavert "node scripts/migrate-slider-in-app.js"
+heroku run --no-tty -a aurore-salavert "node scripts/migrate-slider-in-app.js --apply --confirm-target=aurore-salavert"
 ```
 
 La première commande prépare le plan ; la seconde met à jour et publie, vérifie les deux états et configure Title comme titre d'affichage. Exécuter uniquement après accord de mise en production. Le plan charge Strapi dans l'environnement déjà déployé ; il n'écrit pas le contenu du slider.

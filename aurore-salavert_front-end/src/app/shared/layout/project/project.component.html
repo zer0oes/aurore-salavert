@@ -1,4 +1,4 @@
-<a [routerLink]="['/project', project.slug]" class="projects-list__content" [attr.aria-label]="project.title">
+<a [routerLink]="['/project', canonicalSlug]" class="projects-list__content" [attr.aria-label]="project.title">
   <div class="project">
     <div class="project-content">
       <h3 class="project-content__title">{{project.title}}</h3>

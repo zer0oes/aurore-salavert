@@ -5,6 +5,7 @@ import { Gallery, Project } from '@app/models/frontend/project';
 import { environment } from '@src/environment';
 import { Meta, Title } from '@angular/platform-browser';
 import { LocaleService } from '@app/services/locale.service';
+import { canonicalProjectSlug, localizedProjectSlug } from '@app/services/project-slug';
 import { combineLatest, Subscription } from 'rxjs';
 
 @Component({
@@ -264,7 +265,7 @@ export class ProjectDetailComponent implements OnInit, OnDestroy, AfterViewInit 
     const locale = this.localeService.getLocale();
     const endpoint = this.previewToken
       ? `${this.url}/api/project-preview?token=${encodeURIComponent(this.previewToken)}`
-      : `${this.url}/api/projects?filters[slug][$eq]=${encodeURIComponent(slug)}&locale=${locale}&populate=*&status=published`;
+      : `${this.url}/api/projects?filters[slug][$eq]=${encodeURIComponent(localizedProjectSlug(slug, locale))}&locale=${locale}&populate=*&status=published`;
     this.http.get(endpoint)
       .subscribe((response: any) => {
         if (response.data && response.data.length > 0) {
@@ -531,7 +532,7 @@ export class ProjectDetailComponent implements OnInit, OnDestroy, AfterViewInit 
   }
 
   updateCurrentIndex(): void {
-    const slug = this.route.snapshot.paramMap.get('slug');  
+    const slug = localizedProjectSlug(this.route.snapshot.paramMap.get('slug') || '', this.localeService.getLocale());
     this.currentIndex = this.projects.findIndex(project => project.slug === slug);
     if (this.currentIndex === -1) {
       console.error('Index du projet actuel non trouvé pour le slug:', slug);
@@ -542,7 +543,7 @@ export class ProjectDetailComponent implements OnInit, OnDestroy, AfterViewInit 
     if (this.currentIndex !== null && this.currentIndex > 0) {
       const previousProject = this.projects[this.currentIndex - 1];
       if (previousProject && previousProject.slug) {
-        this.router.navigate(['/project', previousProject.slug]);
+        this.router.navigate(['/project', canonicalProjectSlug(previousProject.slug)]);
       } else {
         console.error('Projet précédent non défini ou slug manquant');
       }
@@ -553,7 +554,7 @@ export class ProjectDetailComponent implements OnInit, OnDestroy, AfterViewInit 
     if (this.currentIndex !== null && this.currentIndex < this.projects.length - 1) {
       const nextProject = this.projects[this.currentIndex + 1];
       if (nextProject && nextProject.slug) {
-        this.router.navigate(['/project', nextProject.slug]);
+        this.router.navigate(['/project', canonicalProjectSlug(nextProject.slug)]);
       } else {
         console.error('Projet suivant non défini ou slug manquant');
       }

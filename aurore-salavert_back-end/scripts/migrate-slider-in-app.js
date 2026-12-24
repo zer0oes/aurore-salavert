@@ -10,7 +10,7 @@ const source = require('../docs/migrations/slider-content.json');
 async function main() {
   if (process.env.NODE_ENV !== 'production' || !process.env.DATABASE_URL) throw new Error('Production database environment required.');
   const apply = process.argv.includes('--apply');
-  if (apply && !process.argv.includes('--confirm-target=auroresalavert-backend')) throw new Error('Explicit target confirmation required.');
+  if (apply && !process.argv.includes('--confirm-target=aurore-salavert')) throw new Error('Explicit target confirmation required.');
   const appDir = path.resolve(__dirname, '..');
   const app = createStrapi({ appDir, distDir: appDir, autoReload: false });
   try {

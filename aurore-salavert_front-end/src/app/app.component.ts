@@ -1,6 +1,7 @@
 import { installOverlayScrollbars } from './overlay-scrollbars';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
+import { canonicalProjectSlug } from './services/project-slug';
 import { Router, NavigationStart, NavigationEnd, NavigationCancel, NavigationError } from '@angular/router';
 
 @Component({
@@ -40,7 +41,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private updateCanonical(route: string): void {
     const url = new URL(route, 'https://www.aurore-salavert.fr');
-    const pathname = url.pathname.replace(/\/$/, '') || '/';
+    const pathname = (url.pathname.replace(/\/$/, '') || '/').replace(/^\/project\/([^/]+)$/, (_, slug: string) => '/project/' + canonicalProjectSlug(slug));
     const current = this.document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (url.searchParams.has('preview') || !(/^\/$|^\/privacy-policy$|^\/project\/[^/]+$/.test(pathname))) {
       current?.remove();

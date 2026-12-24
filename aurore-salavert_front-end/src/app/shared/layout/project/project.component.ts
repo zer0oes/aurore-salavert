@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Project } from '@app/models/frontend/project';
+import { canonicalProjectSlug } from '@app/services/project-slug';
 
 @Component({
   selector: 'project',
@@ -10,6 +11,8 @@ import { Project } from '@app/models/frontend/project';
 
 export class ProjectComponent implements OnInit {
   @Input() project: Project;
+
+  get canonicalSlug(): string { return canonicalProjectSlug(this.project.slug); }
 
   constructor(
     private route: Router
