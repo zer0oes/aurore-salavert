@@ -6,7 +6,7 @@ module.exports = [
   'strapi::query',
   'strapi::body',
   'strapi::session',
-  'strapi::favicon',
+  { name: 'strapi::favicon', config: { path: 'public/site/favicon.ico' } },
   'strapi::public',
   {
     name: 'strapi::security',
