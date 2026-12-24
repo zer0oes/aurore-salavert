@@ -7,6 +7,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { LocaleService } from '@app/services/locale.service';
 import { canonicalProjectSlug, localizedProjectSlug } from '@app/services/project-slug';
 import { combineLatest, Subscription } from 'rxjs';
+import { plainSummary, updatePageSeo } from '@app/services/page-seo';
 
 @Component({
   selector: 'project-detail',
@@ -316,9 +317,13 @@ export class ProjectDetailComponent implements OnInit, OnDestroy, AfterViewInit 
           this.titlePrev = this.previousProject ? this.previousProject.title : '';
           this.titleNext = this.nextProject ? this.nextProject.title : '';
 
-          this.titleService.setTitle(`${this.project.title} - Aurore Salavert - Enthusiastic Graphic & Web developer - Paris, France`);
-          const plainDescription = this.project.description.replace(/\*\*|\_|\<u\>|\<\/u\>/g, '');
-          this.metaService.updateTag({ name: 'description', content: plainDescription });
+          const category = [...new Set(this.project.categories.map(item => item.title))]
+            .filter(title => title && title !== 'No Title').slice(0, 2).join(' / ');
+          const title = this.project.title + (category && category !== this.project.title ? ' · ' + category : '') + ' | Aurore Salavert';
+          const fallback = locale === 'fr' ? 'Découvrez le projet ' + this.project.title + ' dans le portfolio d’Aurore Salavert.' : 'Explore ' + this.project.title + ' in Aurore Salavert’s portfolio.';
+          updatePageSeo(this.titleService, this.metaService, title,
+            plainSummary(this.project.description, fallback),
+            '/project/' + canonicalProjectSlug(this.project.slug), locale);
         } else {
           console.error('Projet non trouvé');
           if (this.previewToken) {

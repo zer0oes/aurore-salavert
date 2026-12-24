@@ -1,6 +1,7 @@
 import { installOverlayScrollbars } from './overlay-scrollbars';
 import { AfterViewInit, Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
+import { LocaleService } from './services/locale.service';
 import { canonicalProjectSlug } from './services/project-slug';
 import { Router, NavigationStart, NavigationEnd, NavigationCancel, NavigationError } from '@angular/router';
 
@@ -22,9 +23,10 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     this.scrollbarCleanup?.();
   }
 
-  constructor(private router: Router, @Inject(DOCUMENT) private document: Document) {}
+  constructor(private router: Router, @Inject(DOCUMENT) private document: Document, private localeService: LocaleService) {}
 
   ngOnInit() {
+    this.document.documentElement.lang = this.localeService.getLocale();
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
         this.updateCanonical(event.urlAfterRedirects);

@@ -4,6 +4,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { environment } from '@src/environment';
 import { LocaleService } from '@app/services/locale.service';
+import { updatePageSeo } from '@app/services/page-seo';
 
 @Component({
   selector: 'app-policy-privacy',
@@ -21,7 +22,8 @@ export class PolicyPrivacyComponent implements OnInit {
     private renderer: Renderer2,
     private metaService: Meta,
     private titleService: Title,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private localeService: LocaleService
   ) { }
 
   ngOnInit(): void {
@@ -39,16 +41,12 @@ export class PolicyPrivacyComponent implements OnInit {
 
   updateTitleWithPolicyData(): void {
     if (this.policyData && this.policyData.title) {
-      const policyTitle = this.policyData.title || 'Privacy Policy';
-      this.titleService.setTitle(`${policyTitle} - Aurore Salavert - Enthusiastic Graphic & Web developer - Paris, France`);
-      this.metaService.updateTag({ name: 'description', content: 'Learn more about the privacy policy of Aurore Salavert, graphic and web developer based in Paris, France. Understand how your data is collected, used, and protected.' });
-      this.metaService.updateTag({ name: 'keywords', content: 'Privacy Policy, Data Protection, Aurore Salavert, Graphic Designer, Web Developer, Paris' });
-      this.metaService.updateTag({ property: 'og:title', content: `${policyTitle} - Aurore Salavert - Enthusiastic Graphic & Web developer - Paris, France` });
-      this.metaService.updateTag({ property: 'og:description', content: 'Learn more about the privacy policy of Aurore Salavert, graphic and web developer based in Paris, France.' });
-      this.metaService.updateTag({ property: 'og:url', content: 'https://aurore-salavert.fr/privacy-policy' });
-      this.metaService.updateTag({ name: 'twitter:card', content: 'summary' });
-      this.metaService.updateTag({ name: 'twitter:title', content: `${policyTitle} - Aurore Salavert - Enthusiastic Graphic & Web developer - Paris, France` });
-      this.metaService.updateTag({ name: 'twitter:description', content: 'Learn more about the privacy policy of Aurore Salavert, graphic and web developer based in Paris, France.' });
+      const locale = this.localeService.getLocale();
+      const policyTitle = this.policyData.title || (locale === 'fr' ? 'Politique de confidentialité' : 'Privacy Policy');
+      const description = locale === 'fr'
+        ? 'Découvrez comment le site d’Aurore Salavert collecte, utilise et protège vos données personnelles.'
+        : 'Learn how Aurore Salavert’s website collects, uses and protects your personal data.';
+      updatePageSeo(this.titleService, this.metaService, policyTitle + ' | Aurore Salavert', description, '/privacy-policy', locale);
     }
   }
 
