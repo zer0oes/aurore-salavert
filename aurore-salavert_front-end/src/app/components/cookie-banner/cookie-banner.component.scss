@@ -7,10 +7,10 @@
     left: 4rem;
     right: 4rem;
     bottom: 4rem;
-    background-color: rgba($on-base, .8);
+    background-color: transparent;
     block-size: calc(100% - 8rem);
     inline-size: calc(100% - 8rem);
-    backdrop-filter: blur(4px);
+    backdrop-filter: none;
     pointer-events: none;
     z-index: 15;
     transition: background-color .5s ease-in-out, backdrop-filter .5s ease-in-out;

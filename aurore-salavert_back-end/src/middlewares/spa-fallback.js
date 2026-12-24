@@ -15,6 +15,12 @@ module.exports = (config = {}) => {
   const serveSite = serveStatic(siteDirectory, { index: false });
 
   return async (ctx, next) => {
+    if (ctx.path === '/api' || ctx.path.startsWith('/api/')) {
+      ctx.set('X-Robots-Tag', 'noindex');
+      await next();
+      return;
+    }
+
     await serveSite(ctx, async () => {});
 
     if (ctx.status !== 404) return;

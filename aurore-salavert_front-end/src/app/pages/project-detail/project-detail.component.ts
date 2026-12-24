@@ -92,7 +92,7 @@ export class ProjectDetailComponent implements OnInit, OnDestroy, AfterViewInit 
       }
       const slug = params['slug'];
       if (slug) {
-        this.fetchProjects().then(() => {
+        this.fetchProjects().catch(() => undefined).then(() => {
           this.fetchProjectData(slug);
         });
       } else {

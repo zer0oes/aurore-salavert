@@ -3,6 +3,8 @@
 @import 'styles/colors';
 
 .projects-list__content {
+  display: block;
+  text-decoration: none;
   height: 100%;
 }
 
@@ -58,14 +60,14 @@
     &__category {
       width: auto;
       color: $on-secondary;
-      a,
-      span {
+      .category-label,
+      .category-separator {
         color: $on-secondary;
         font-size: 1.5rem;
         font-weight: 300;
         letter-spacing: .02em;
       }
-      span {
+      .category-separator {
         margin: 0 .4rem;
       }
     }
@@ -80,7 +82,7 @@
     transition: opacity .2s ease-in-out;
   }
 
-  &:hover {
+  &:hover, .projects-list__content:focus-visible & {
     .project {
       &-content {
         opacity: 1;
@@ -113,7 +115,7 @@
     &__title { font-size: 1.6rem; }
 
     &__category {
-      a, span { font-size: 1.2rem; }
+      .category-label, .category-separator { font-size: 1.2rem; }
     }
   }
 }

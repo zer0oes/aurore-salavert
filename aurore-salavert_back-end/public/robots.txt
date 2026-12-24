@@ -1,3 +1,19 @@
-# To prevent search engines from seeing the site altogether, uncomment the next two lines:
-# User-Agent: *
-# Disallow: /
+User-agent: *
+Disallow: /api/
+Allow: /api/projects?
+Allow: /api/showcase?
+Allow: /api/competence?
+Allow: /api/skills?
+Allow: /api/service?
+Allow: /api/contact?
+Allow: /api/slider-item?
+Allow: /api/social-networks?
+Allow: /api/privacy-policy?
+Allow: /api/menu?
+Allow: /api/cookie-banner?
+Disallow: /private/
+Disallow: /node_modules/
+Disallow: /admin/
+Allow: /
+
+Sitemap: https://www.aurore-salavert.fr/sitemap.xml

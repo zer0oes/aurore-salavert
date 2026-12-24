@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { ProjectComponent } from './project.component';
 
 
@@ -9,7 +10,8 @@ import { ProjectComponent } from './project.component';
     ProjectComponent
   ],
   imports: [
-    CommonModule
+    CommonModule,
+    RouterModule
   ],
   exports: [
     ProjectComponent

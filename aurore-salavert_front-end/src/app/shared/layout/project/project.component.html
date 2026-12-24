@@ -1,15 +1,15 @@
-<div (click)="redirectTo(project.slug)" class="projects-list__content">
+<a [routerLink]="['/project', project.slug]" class="projects-list__content" [attr.aria-label]="project.title">
   <div class="project">
     <div class="project-content">
       <h3 class="project-content__title">{{project.title}}</h3>
 
       <div class="project-content__categories" *ngIf="project.categories.length > 0">
         <div class="project-content__category" *ngFor="let category of project.categories; let index=index">
-          <a>{{category.title}}</a> <span *ngIf=" index < (project.categories.length - 1)">-</span>
+          <span class="category-label">{{category.title}}</span> <span class="category-separator" *ngIf=" index < (project.categories.length - 1)">-</span>
         </div>
       </div>
     </div>
 
     <img *ngIf="project.thumbnail" [src]="project.thumbnail" class="project__img" [alt]="project.title" loading="lazy">
   </div>
-</div>
+</a>

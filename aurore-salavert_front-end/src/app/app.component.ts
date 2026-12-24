@@ -1,5 +1,6 @@
 import { installOverlayScrollbars } from './overlay-scrollbars';
-import { AfterViewInit, Component, OnDestroy, OnInit } from '@angular/core';
+import { AfterViewInit, Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { Router, NavigationStart, NavigationEnd, NavigationCancel, NavigationError } from '@angular/router';
 
 @Component({
@@ -20,10 +21,13 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
     this.scrollbarCleanup?.();
   }
 
-  constructor(private router: Router) {}
+  constructor(private router: Router, @Inject(DOCUMENT) private document: Document) {}
 
   ngOnInit() {
     this.router.events.subscribe(event => {
+      if (event instanceof NavigationEnd) {
+        this.updateCanonical(event.urlAfterRedirects);
+      }
       if (event instanceof NavigationStart) {
         this.isLoading = true;
       } else if (event instanceof NavigationEnd || event instanceof NavigationCancel || event instanceof NavigationError) {
@@ -32,5 +36,19 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
         }, 500);
       }
     });
+  }
+
+  private updateCanonical(route: string): void {
+    const url = new URL(route, 'https://www.aurore-salavert.fr');
+    const pathname = url.pathname.replace(/\/$/, '') || '/';
+    const current = this.document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (url.searchParams.has('preview') || !(/^\/$|^\/privacy-policy$|^\/project\/[^/]+$/.test(pathname))) {
+      current?.remove();
+      return;
+    }
+    const canonical = current || this.document.createElement('link');
+    canonical.rel = 'canonical';
+    canonical.href = 'https://www.aurore-salavert.fr' + pathname;
+    if (!current) this.document.head.appendChild(canonical);
   }
 }
